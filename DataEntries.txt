@@ -1,0 +1,29 @@
+Admin PIN: 12345
+
+// SUPERUSERS
+
+USERNAME: sk2003
+PASSWORD: sk2003
+
+// USERS
+
+USERNAME: RajaReddy
+PASSWORD: password
+
+USERNAME: SaiGiridhar
+PASSWORD: password
+
+USERNAME: SaiNath
+PASSWORD: sksksksk
+
+USERNAME: VarunReddy
+PASSWORD: password
+
+USERNAME: SuhasReddy
+PASSWORD: password
+
+USERNAME: JoshvirNarula
+PASSWORD: password
+
+USERNAME: SauravVinodh
+PASSWORD: password

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #98b3d4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body class="container-fluid d-flex flex-column justify-content-center vh-100"   
+style= "background-image: url(/static/images/bg3.jpeg);
+background-size: cover;
+background-position: center;
+background-repeat: repeat;">
+<div class="header">
+    <div class="header" style="position: absolute; top: 4px; right: 4px; text-align: right;">
+        <form method="post" action="{% url 'welcome_admin' %}" style="display: inline-block; margin: 0; padding: 0;">
+            {% csrf_token %}
+            <button type="submit" style="background-color: red; color: white; border: none; border-radius: 4px; cursor: pointer; padding: 8px 10px; font-size: 12px;">Back</button>
+        </form>
+    </div>
+    <h1 style="background-color: #333; margin-bottom: 0; padding-bottom: 0; height: 60px;">Add New Course</h1>
+    <br><br><br>
+    <form method="post">
+        {% csrf_token %}
+        <label for="course_name">Course Name:</label>
+        <input type="text" id="course_name" name="course_name">
+
+        <label for="no_credits">Number of Credits:</label>
+        <input type="number" id="no_credits" name="no_credits">
+
+        <label for="min_cgpa">Minimum CGPA:</label>
+        <input type="number" step="0.01" id="min_cgpa" name="min_cgpa">
+
+        <label for="duration">Duration (in weeks):</label>
+        <input type="number" id="duration" name="duration">
+
+        <button type="submit">Add Course</button>
+    </form>
+</body>
+</html>

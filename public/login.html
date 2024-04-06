@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #13274F; 
+        }
+        .container {
+            width: 300px;
+            background-color: #788494;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding-top: 60px;
+        }
+        form {
+            text-align: center;
+        }
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        h1, h2, h3{
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        .header {
+            position: fixed;
+            top: 0; 
+            left: 0; 
+            width: 100%;
+            text-align: center;
+            margin-bottom: 0px;
+            margin-top: 0px;
+            background-color: #333; 
+            color: white;
+            padding: 10px 0; 
+        }
+
+    </style>
+</head>
+<body class="container-fluid d-flex flex-column justify-content-center vh-100"   
+        style= "background-image: url(/static/images/login_background2.jpeg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: repeat;">
+    <div class="header">
+        <h1 style="background-color: #333; margin-bottom: 0; padding-bottom: 0; height: 40px; color: white;">FAST AND SLOW LEARNER MANAGEMENT SYSTEM</h1>
+    </div>
+    <div class="container">
+        <form method="post">
+            <h2>Login</h2>
+            {% csrf_token %}
+            <select name="user_type" id="user_type">
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+            </select>
+            <br><br>
+            <div id="admin_pin_field" style="display: none;">
+                <label for="pin">Admin PIN:</label><br><br>
+                <input type="password" id="pin" name="pin"><br>
+            </div>
+            <label for="username">Username:</label><br><br>
+            <input type="text" id="username" name="username"><br>
+            <label for="password">Password:</label><br><br>
+            <input type="password" id="password" name="password"><br>
+            <br>
+            <button type="submit">Login</button>
+        </form>
+        <br>
+        <a href="{% url 'register' %}">Register</a>
+    </div>
+    <script>
+        document.getElementById('user_type').addEventListener('change', function() {
+            var adminPinField = document.getElementById('admin_pin_field');
+            if (this.value === 'admin') {
+                adminPinField.style.display = 'block';
+            } else {
+                adminPinField.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Admin</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('{% static "images/login_background2.jpeg" %}') center/cover no-repeat, #98b3d4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1, h2, h3{
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        .menu-bar {
+            width: 100%;
+            background-color: #333;
+            overflow: hidden;
+            margin-top: 0; 
+            padding-top: 0; 
+            justify-content: space-between;
+        }
+
+        .menu-bar a {
+            display: inline-block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            width: calc(100% / 12);
+        }
+
+        .menu-bar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .menu-bar a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        .add-course-button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .add-course-button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 50%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 2px;
+            text-align: left;
+            height: 5px;
+            text-align: center;
+            vertical-align: middle; 
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .remove-course-button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .remove-course-button:hover {
+            background-color: #da190b;
+        }
+
+        .assignments-table {
+            margin: 0 auto;
+            width: 50%;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body
+    class="container-fluid d-flex flex-column justify-content-center vh-100"
+    style="
+        background-image: url(/static/images/login_background2.jpeg);
+        background-position: center;
+        background-repeat: repeat;
+        background-size: conver;
+    ">
+    <div class="header">
+        <h1 style="background-color: #333; margin-bottom: 0; padding-bottom: 0; height: 40px; color: white;">Welcome Admin</h1>
+        <div class="menu-bar">
+            <a href="{% url 'return_addcourse' %}" class="active">Add Course</a>
+            <a href="{% url 'return_attendance' %}">Update Attendance</a>
+            <a href="{% url 'return_cgpa' %}">Update CGPA</a>
+            <a href="{% url 'return_addassignment' %}">Add Assignment</a>
+            <a href="{% url 'get_students' %}">List of Students</a>
+            <a href="{% url 'return_addteacher' %}">Add Teacher</a>
+            <a href="{% url 'return_adddepartment' %}">Add Department</a>
+            <a href="{% url 'return_addmaterial' %}">Add Material</a>
+            <a href="{% url 'logout' %} " style="background-color: red;">Logout</a>
+        </div>
+    </div>
+    <br>
+    <h2>Available Courses:</h2>
+    <table class="courses-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Credits</th>
+                <th>Minimum CGPA</th>
+                <th>Duration (weeks)</th>
+                <th>Enrolled Students</th>
+                <th>Action</th> 
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+                <tr>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.no_credits }}</td>
+                    <td>{{ course.min_cgpa }}</td>
+                    <td>{{ course.duration }}</td>
+                    <td>{{ course.number_of_students }}</td>
+                    <td>
+                        <form action="{% url 'remove_course' course.course_name %}" method="post">
+                            {% csrf_token %}
+                            <button class="remove-course-button" type="submit" style="background-color: red; color: white; border: none; border-radius: 4px; cursor: pointer;">Remove Course</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br>
+    <h3>Assignments:</h3>
+    <table class="assignments-table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Course</th>
+                <th>Deadline</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for assignment in assignments %}
+                <tr>
+                    <td>{{ assignment.title }}</td>
+                    <td>{{ assignment.course_name }}</td>
+                    <td>{{ assignment.deadline }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

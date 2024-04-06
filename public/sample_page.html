@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-position: center;
+            background-color: #98b3d4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            text-align: right;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-right: 10px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: #fff;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .slow-learner {
+            color: rgb(147, 10, 10);
+        }
+
+        .regular-learner {
+            color: rgb(2, 84, 2);
+        }
+
+        .custom-alert {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .custom-alert p {
+            margin: 0;
+            padding-bottom: 10px;
+        }
+
+        .custom-alert button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .custom-alert button:hover {
+            background-color: #45a049;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+        .header1 {
+            position: relative;
+            text-align: center;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        .menu-bar {
+            width: 100%;
+            background-color: #333;
+            overflow: hidden;
+            margin-top: 0; 
+            padding-top: 0; 
+            justify-content: flex-end;
+        }
+
+        .menu-bar a {
+            display: inline-block;
+            color: #f2f2f2;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-size: 17px;
+            width: calc(100% / 12);
+        }
+
+        .menu-bar .right-elements {
+            display: inline-block;
+        }
+
+        .menu-bar .right-elements a {
+            width: calc(100% / 12);
+        }
+
+        .menu-bar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .menu-bar a.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body class="container-fluid d-flex flex-column justify-content-center vh-100"   
+style= "background-image: url(/static/images/login_background2.jpeg);
+background-size: cover;
+background-position: center;
+background-repeat: repeat;">
+    <div class="header1">
+        <div class="menu-bar">
+            <a href="{% url 'logout' %} " style="background-color: red;">Logout</a>
+        </div>
+    </div>
+    <div class="header">
+        <p style="text-align: center; font-weight: bold;" class="{% if learner_type == 'SLOW LEARNER' %}slow-learner{% else %}regular-learner{% endif %}">{{ learner_type }}</p>
+        <p style="text-align: center; font-weight: bold;">Weighted Average : {{ weighted_avg|floatformat:"3" }}</p>
+        <p style="text-align: center; font-weight: bold;">Student : {{ username }} Branch : {{ student_branch }} Semester : {{ student_semester }} CGPA : {{ student_cgpa }} Attendance : {{ student_attendance }}%</p>
+    </div>
+    <div class="container">
+        <h2>Student Dashboard</h2>
+        <h3>Registered Courses:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Course Name</th>
+                    <th>Credits</th>
+                    <th>Duration (Weeks)</th>
+                    <th>Minimum CGPA</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for course in course_list %}
+                    {% if weighted_avg >= course.min_cgpa %}
+                        <tr>
+                            <td>{{ course.course_name }}</td>
+                            <td>{{ course.no_credits }}</td>
+                            <td>{{ course.duration }}</td>
+                            <td>{{ course.min_cgpa }}</td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+        <h3>Reference Material:</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Book Title</th>
+                    <th>Course Name</th>
+                    <th>Author</th>
+                    <th>Publication Date</th>
+                    <th>Link</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reference in references %}
+                    {% if weighted_avg >= reference.course_name.min_cgpa %}
+                        <tr>
+                            <td>{{ reference.book_title }}</td>
+                            <td>{{ reference.course_name }}</td>
+                            <td>{{ reference.author }}</td>
+                            <td>{{ reference.publication_date }}</td>
+                            <td><a href="{{ reference.link }}">{{ reference.link }}</a></td>
+                            <td>{{ reference.description }}</td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+        <div id="success-message" style="display: none; text-align: center; font-weight: bold; color: green;">Assignment submitted successfully!</div>
+        <h4>Assignments:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Assignment Title</th>
+                    <th>Course Name</th>
+                    <th>Deadline</th>
+                    <th>Submit</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for assignment in assignments %}
+                    <tr>
+                        <td>{{ assignment.title }}</td>
+                        <td>{{ assignment.course_name }}</td>
+                        <td>{{ assignment.deadline }}</td>
+                        <td><button style="background-color: red;" onclick="confirmSubmit(this)">Submit</button></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    <div class="custom-alert" id="custom-alert">
+        <p>Are you sure you want to submit this assignment?</p>
+        <button onclick="submitAssignment()">Yes</button>
+        <button onclick="hideCustomAlert()">No</button>
+    </div>
+</body>
+<script>
+    var currentButton;
+    
+    function confirmSubmit(button) {
+        currentButton = button;
+        var overlay = document.getElementById('overlay');
+        var customAlert = document.getElementById('custom-alert');
+        
+        overlay.style.display = 'block';
+        customAlert.style.display = 'block';
+    }
+
+    function hideCustomAlert() {
+        var overlay = document.getElementById('overlay');
+        var customAlert = document.getElementById('custom-alert');
+        
+        overlay.style.display = 'none';
+        customAlert.style.display = 'none';
+    }
+
+    function submitAssignment() {
+        var row = currentButton.parentNode.parentNode;
+        row.parentNode.removeChild(row);
+        hideCustomAlert();
+        var successMessage = document.getElementById('success-message');
+        successMessage.style.display = 'block';
+    }
+</script>
+</html>
+
+

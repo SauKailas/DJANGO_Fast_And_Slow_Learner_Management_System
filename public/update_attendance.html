@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #98b3d4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+
+        .header {
+            position: relative;
+            text-align: center;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        button[type="submit"] {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body class="container-fluid d-flex flex-column justify-content-center vh-100"   
+style= "background-image: url(/static/images/bg3.jpeg);
+background-size: cover;
+background-position: center;
+background-repeat: repeat;">
+<div class="header">
+    <div class="header" style="position: absolute; top: 4px; right: 4px; text-align: right;">
+        <form method="post" action="{% url 'welcome_admin' %}" style="display: inline-block; margin: 0; padding: 0;">
+            {% csrf_token %}
+            <button type="submit" style="background-color: red; color: white; border: none; border-radius: 4px; cursor: pointer; padding: 8px 10px; font-size: 12px;">Back</button>
+        </form>
+    </div>
+    <h1 style="background-color: #333; margin-bottom: 0; padding-bottom: 0; height: 60px;">Update Attendance</h1>
+    <form method="post" action="{% url 'update_attendance' %}" onsubmit="showSuccessMessage()">
+        {% csrf_token %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>CGPA</th>
+                    <th>Update Attendance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.user.username }}</td>
+                    <td>{{ student.cgpa }}</td>
+                    <td><input type="number" name="attendance" value="{{ student.attendance }}" min="0" max="100">
+                        <input type="hidden" name="student_id" value="{{ student.pk }}"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button type="submit">Confirm</button>
+    </form>
+    <script>
+        function showSuccessMessage() {
+            var successMessage = document.createElement('div');
+            successMessage.textContent = 'Attendance Updated Successfully!';
+            successMessage.style.backgroundColor = '#4CAF50';
+            successMessage.style.color = 'white';
+            successMessage.style.padding = '10px';
+            successMessage.style.textAlign = 'center';
+            successMessage.style.marginBottom = '20px';
+            document.body.insertBefore(successMessage, document.body.firstChild);
+        }
+    </script>
+</body>
+</html>

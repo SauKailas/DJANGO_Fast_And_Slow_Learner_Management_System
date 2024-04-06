@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Course</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #98b3d4;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0px;
+        }
+
+        .form-container {
+            max-width: 400px;
+            margin-left: 10%;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            float: left;
+        }
+
+        .teacher-table {
+            float: right;
+            width: 40%;
+            margin-right: 5%;
+            margin-top: 50px;
+            border-collapse: collapse;
+            float: right;
+            background-color: #fff;
+        }
+
+        .teacher-table th, .teacher-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .teacher-table th {
+            background-color: #f2f2f2;
+        }
+
+        .delete-button {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background-color: #da190b;
+        }
+
+        #teacher-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        #teacher-form p {
+            margin-bottom: 10px;
+        }
+
+        #teacher-form button[type="submit"] {
+            background-color: green;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body class="container-fluid d-flex flex-column justify-content-center vh-100"   
+style= "background-image: url(/static/images/bg3.jpeg);
+background-size: cover;
+background-position: center;
+background-repeat: repeat;">
+<div class="header">
+    <div class="header" style="position: absolute; top: 4px; right: 4px; text-align: right;">
+        <form method="post" action="{% url 'welcome_admin' %}" style="display: inline-block; margin: 0; padding: 0;">
+            {% csrf_token %}
+            <button type="submit" style="background-color: red; color: white; border: none; border-radius: 4px; cursor: pointer; padding: 8px 10px; font-size: 12px;">Back</button>
+        </form>
+    </div>
+    <h1 style="background-color: #333; margin-bottom: 0; padding-bottom: 0; height: 60px;">Add New Teacher</h1>
+    <br><br><br>
+    <br><br><br>
+    <div class="form-container">
+        <form method="post" id="teacher-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="background-color: green; color: white; border: none; border-radius: 4px; cursor: pointer;">Add Teacher</button>
+        </form>
+    </div>
+    <table class="teacher-table">
+        <thead>
+            <tr>
+                <th>Teacher Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Course Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.teacher_name }}</td>
+                    <td>{{ teacher.email }}</td>
+                    <td>{{ teacher.department_name }}</td>
+                    <td>{{ teacher.course_name }}</td>
+                    <td>
+                        <form action="{% url 'remove_teacher' teacher.id %}" method="post">
+                            {% csrf_token %}
+                            <button class="delete-button" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
